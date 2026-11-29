@@ -35,7 +35,7 @@ type Section = {
 
 const TYPES: { value: SectionType; label: string; hint: string }[] = [
   { value: "hero_slide", label: "Big photo at the top", hint: "One slide of the carousel that opens the homepage." },
-  { value: "category_rail", label: "Row of flowers from a category", hint: "Six flowers from one category, e.g. Black Friday." },
+  { value: "category_rail", label: "Row of flowers from a category", hint: "Six flowers from one category, e.g. Offers." },
   { value: "product_rail", label: "Row of flowers from a collection", hint: "Six flowers from a collection, e.g. Best Sellers." },
   { value: "banner", label: "Banner", hint: "A photo with a line of text and a button." },
   { value: "category_tiles", label: "Occasion tiles", hint: "Shop by occasion. Switched off on the website for now." },
