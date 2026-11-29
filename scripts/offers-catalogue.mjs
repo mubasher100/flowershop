@@ -1,16 +1,14 @@
 #!/usr/bin/env node
 /**
- * The catalogue half of the Black Friday changes (13 Nov 2026, the shop's list):
+ * Black Friday back to Offers (29 Nov 2026, the shop's instruction):
  *
- *   - Offers (hot-deals) is renamed Black Friday, with a new description
- *   - the empty black-friday category made on 11 Nov is deleted, so a
- *     discounted flower has one home (refused if it has any products)
- *   - every hydrangea and every yellow rose is hidden (draft, not deleted —
- *     Show in the admin brings one back)
- *   - the homepage rail headed "Offers" is headed Black Friday
+ *   - the hot-deals category is named Offers again, with the plain Offers
+ *     description, and any Arabic typed for it in the shop app is set to
+ *     العروض / the matching line
+ *   - every homepage rail showing hot-deals is headed Offers / العروض
  *
  *   TARGET_BACKEND_URL=https://… ADMIN_EMAIL=… ADMIN_PASSWORD=… \
- *     node scripts/black-friday-catalogue.mjs [--apply]
+ *     node scripts/offers-catalogue.mjs [--apply]
  *
  * Dry run by default: prints what it would change. Run it on staging first.
  */
@@ -23,11 +21,10 @@ if (!BACKEND || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
   process.exit(1)
 }
 
-const NAME = "Black Friday"
-const NAME_AR = "الجمعة البيضاء"
-const DESCRIPTION =
-  "Black Friday prices, now. Order today and choose a delivery day after Black Friday."
-const HIDE = /hydrang|hydreng|yellow/i
+const NAME = "Offers"
+const NAME_AR = "العروض"
+const DESCRIPTION = "Every flower on offer, at its reduced price."
+const DESCRIPTION_AR = "كل الورود المعروضة بسعرها المخفّض."
 
 console.log(`${APPLY ? "APPLYING to" : "Dry run against"} ${BACKEND}\n`)
 
@@ -57,43 +54,34 @@ const step = async (label, fn) => {
   if (APPLY) await fn()
 }
 
-/* ---------------------------------------------------------- categories */
+/* ------------------------------------------------------------ category */
 const { product_categories: cats } = await api(
   "GET",
-  "/admin/product-categories?limit=200&fields=id,name,handle,description,products.id"
+  "/admin/product-categories?limit=200&fields=id,name,handle,description,metadata"
 )
 const offers = cats.find((c) => c.handle === "hot-deals")
 if (!offers) throw new Error("No hot-deals category on this backend.")
-if (offers.name !== NAME || offers.description !== DESCRIPTION) {
+const meta = { ...(offers.metadata ?? {}) }
+let metaChanged = false
+if (meta.name_ar && meta.name_ar !== NAME_AR) (meta.name_ar = NAME_AR), (metaChanged = true)
+if (meta.description_ar && meta.description_ar !== DESCRIPTION_AR)
+  (meta.description_ar = DESCRIPTION_AR), (metaChanged = true)
+if (offers.name !== NAME || offers.description !== DESCRIPTION || metaChanged) {
   await step(`rename "${offers.name}" (hot-deals) to "${NAME}"`, () =>
-    api("POST", `/admin/product-categories/${offers.id}`, { name: NAME, description: DESCRIPTION })
+    api("POST", `/admin/product-categories/${offers.id}`, {
+      name: NAME,
+      description: DESCRIPTION,
+      // An update replaces metadata, so the whole object goes back.
+      ...(metaChanged ? { metadata: meta } : {}),
+    })
   )
 }
 
-const duplicate = cats.find((c) => c.handle === "black-friday")
-if (duplicate) {
-  const n = duplicate.products?.length ?? 0
-  if (n) {
-    console.log(`! black-friday has ${n} products — left alone; move them to hot-deals first`)
-  } else {
-    await step("delete the empty black-friday category", () =>
-      api("DELETE", `/admin/product-categories/${duplicate.id}`)
-    )
-  }
-}
-
-/* ------------------------------------------------------------ products */
-const { products } = await api("GET", "/admin/products?limit=500&fields=id,title,handle,status")
-const toHide = products.filter((p) => p.status === "published" && HIDE.test(`${p.title} ${p.handle}`))
-for (const p of toHide) {
-  await step(`hide ${p.title}`, () => api("POST", `/admin/products/${p.id}`, { status: "draft" }))
-}
-const stillOn = products.filter((p) => p.status === "published").length - toHide.length
-console.log(`  (${stillOn} flowers stay on sale)`)
-
 /* ------------------------------------------------------------ homepage */
 const { sections = [] } = await api("GET", "/admin/homepage-sections").catch(() => ({}))
-for (const s of sections.filter((s) => s.resource_handle === "hot-deals" && s.title !== NAME)) {
+for (const s of sections.filter(
+  (s) => s.resource_handle === "hot-deals" && (s.title !== NAME || s.title_ar !== NAME_AR)
+)) {
   await step(`retitle homepage rail "${s.title}" to "${NAME}"`, () =>
     api("POST", `/admin/homepage-sections/${s.id}`, { title: NAME, title_ar: NAME_AR })
   )

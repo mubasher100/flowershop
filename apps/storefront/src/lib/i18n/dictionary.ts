@@ -22,14 +22,6 @@ export const DICTIONARY = {
     "nav.shop": "Shop",
     "nav.allFlowers": "All flowers",
     "nav.shopAll": "Shop all flowers",
-    "bf.eyebrow": "Black Friday",
-    "bf.title": "Can't wait for Black Friday?",
-    "bf.body": "Shop Black Friday prices now. Delivered Thursday 26 to Sunday 29 November.",
-    "bf.cta": "Shop now",
-    "bf.delivery": "Delivered on Black Friday days: Thursday 26 to Sunday 29 November",
-    "bf.checkoutDays":
-      "Your bag has Black Friday flowers. They are delivered Thursday 26 to Sunday 29 November, so please choose one of these days.",
-    "bf.close": "Close",
     "nav.close": "Close menu",
     "nav.open": "Open menu",
 
@@ -350,8 +342,6 @@ export const DICTIONARY = {
     "err.recipientPhone":
       "Please add the recipient's phone number so our driver can reach them.",
     "err.dayClosed": "We are not delivering on that date. Please choose another day.",
-    "err.saleDays":
-      "Black Friday flowers are delivered Thursday 26 to Sunday 29 November. Please choose one of these days.",
     "err.dayFull": "That day is fully booked. Please choose another date.",
     "err.windowFull": "That delivery window is fully booked. Please choose another time.",
     "err.datePassed": "Please choose a delivery date that has not passed.",
@@ -581,14 +571,6 @@ export const DICTIONARY = {
     "nav.shop": "تسوق",
     "nav.allFlowers": "كل الورود",
     "nav.shopAll": "تسوق كل الورود",
-    "bf.eyebrow": "الجمعة البيضاء",
-    "bf.title": "لا تستطيع انتظار الجمعة البيضاء؟",
-    "bf.body": "تسوّق بأسعار الجمعة البيضاء الآن. التوصيل من الخميس ٢٦ إلى الأحد ٢٩ نوفمبر.",
-    "bf.cta": "تسوّق الآن",
-    "bf.delivery": "التوصيل في أيام الجمعة البيضاء: من الخميس ٢٦ إلى الأحد ٢٩ نوفمبر",
-    "bf.checkoutDays":
-      "تحتوي سلتك على ورود الجمعة البيضاء، وتُوصَّل من الخميس ٢٦ إلى الأحد ٢٩ نوفمبر. يُرجى اختيار أحد هذه الأيام.",
-    "bf.close": "إغلاق",
     "nav.close": "إغلاق القائمة",
     "nav.open": "فتح القائمة",
 
@@ -890,8 +872,6 @@ export const DICTIONARY = {
     "err.delivery": "يُرجى اختيار نوع التوصيل.",
     "err.recipientPhone": "يُرجى إضافة رقم هاتف المستلم ليتمكن السائق من الوصول إليه.",
     "err.dayClosed": "لا نوصّل في هذا التاريخ. يُرجى اختيار يوم آخر.",
-    "err.saleDays":
-      "تُوصَّل ورود الجمعة البيضاء من الخميس ٢٦ إلى الأحد ٢٩ نوفمبر. يُرجى اختيار أحد هذه الأيام.",
     "err.dayFull": "هذا اليوم محجوز بالكامل. يُرجى اختيار تاريخ آخر.",
     "err.windowFull": "فترة التوصيل هذه محجوزة بالكامل. يُرجى اختيار وقت آخر.",
     "err.datePassed": "يُرجى اختيار تاريخ توصيل لم يمضِ بعد.",

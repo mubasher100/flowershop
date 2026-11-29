@@ -98,7 +98,7 @@ const FIELDS = [
     key: "onOffer",
     width: 11,
     list: "yesno",
-    note: "Yes = on offer: the normal price shows crossed out and the flower appears under Black Friday.",
+    note: "Yes = on offer: the normal price shows crossed out and the flower appears under Offers.",
   },
   {
     header: "Offer price (QAR)",
@@ -323,7 +323,7 @@ ex.values = {
   description:
     "Fifty long-stem red roses, hand-tied and wrapped in black. The one to send when the message matters.",
   ...tickFor("50 Roses"),
-  ...tickFor("Black Friday"),
+  ...tickFor("Offers"),
   stock: 10,
   publish: "Yes",
 }
@@ -338,7 +338,7 @@ const LINES = [
   ["p", "2.  Photos: put them all in one Google Drive folder and name each photo exactly like its flower (Fifty Red Roses.jpg). In Drive choose Share, General access: Anyone with the link, then Copy link, and paste it in the yellow cell at the top."],
   ["p", "3.  Type the name and the price (a number ending in 9, like 279), and a short description."],
   ["p", `4.  Tick the categories it belongs in: click the cell under each one and choose ${TICK} (typing x works too). Tick as many as fit — at least one. A ticked cell turns green; a name with nothing ticked turns pink.`],
-  ["p", "5.  On offer? Choose Yes and type the offer price. The website shows the normal price crossed out and puts the flower under Black Friday."],
+  ["p", "5.  On offer? Choose Yes and type the offer price. The website shows the normal price crossed out and puts the flower under Offers."],
   ["p", "Save and send the file back. Columns with * are required; the rest can stay empty."],
   ["h2", "Good to know"],
   ["p", "•  The product code, web address and stock records are made automatically — don't add them."],

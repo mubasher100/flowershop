@@ -57,9 +57,8 @@ export const SHOW_OCCASIONS = false
  */
 const ARABIC_NAMES: Record<string, string> = {
   // Types
-  // Shown as Black Friday since 13 Nov 2026 (it was Offers). "White Friday"
-  // is the Gulf's own name for it.
-  "hot-deals": "الجمعة البيضاء",
+  // Offers again since 29 Nov 2026 (it was Black Friday from 13 Nov).
+  "hot-deals": "العروض",
   bouquets: "باقات منسقة يدوياً",
   "big-bouquets": "باقات كبيرة",
   vases: "ورود في مزهريات",
@@ -166,8 +165,8 @@ export const occasionCategories = <T extends CategoryLike>(all: T[] | null | und
  */
 const ARABIC_DESCRIPTIONS: Record<string, [string, string]> = {
   "hot-deals": [
-    "Black Friday prices. Delivered Thursday 26 to Sunday 29 November.",
-    "أسعار الجمعة البيضاء. التوصيل من الخميس ٢٦ إلى الأحد ٢٩ نوفمبر.",
+    "Every flower on offer, at its reduced price.",
+    "كل الورود المعروضة بسعرها المخفّض.",
   ],
   "big-bouquets": [
     "50 to 300 roses, built as a single armful.",
@@ -184,12 +183,11 @@ const ARABIC_DESCRIPTIONS: Record<string, [string, string]> = {
 }
 
 /**
- * What Medusa still says about Black Friday. Delivery is no longer after it
- * (25 Nov 2026), so the new line shows until the description is rewritten in
- * the shop app (More → Categories), which then wins.
+ * Black Friday is over (29 Nov 2026): anything Medusa still says about it
+ * shows as the plain Offers line until the description is rewritten in the
+ * shop app (More → Categories), which then wins.
  */
-const OLD_BLACK_FRIDAY =
-  "Black Friday prices, now. Order today and choose a delivery day after Black Friday."
+const OLD_BLACK_FRIDAY = /black friday/i
 
 /** A category's description in the visitor's language. */
 export function localizedCategoryDescription(
@@ -199,7 +197,7 @@ export function localizedCategoryDescription(
   metadata?: Record<string, unknown> | null
 ): string {
   const pair = handle ? ARABIC_DESCRIPTIONS[handle] : undefined
-  if (pair && description?.trim() === OLD_BLACK_FRIDAY) description = pair[0]
+  if (pair && OLD_BLACK_FRIDAY.test(description ?? "")) description = pair[0]
   if (localeOf(segment) === "ar") {
     const own = metadata?.description_ar
     if (typeof own === "string" && own.trim()) return own.trim()

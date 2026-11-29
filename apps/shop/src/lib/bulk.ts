@@ -132,7 +132,7 @@ export async function bulkOffer(
         percent == null ? { remove: moved } : { add: moved }
       )
     } catch (err) {
-      const note = `Price changed, but not moved ${percent == null ? "out of" : "into"} Black Friday: ${messageOf(err)}`
+      const note = `Price changed, but not moved ${percent == null ? "out of" : "into"} Offers: ${messageOf(err)}`
       return outcomes.map((o) => (o.ok ? { ...o, ok: false, error: note } : o))
     }
   }

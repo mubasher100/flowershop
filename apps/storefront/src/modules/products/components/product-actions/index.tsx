@@ -5,14 +5,12 @@ import { useIntersection } from "@lib/hooks/use-in-view"
 import { useLiveStock } from "@lib/hooks/use-live-stock"
 import { useTranslations } from "@lib/i18n/use-translations"
 import { bumpCartCount, refreshCartCount } from "@lib/util/cart-events"
-import { isSaleVariant } from "@lib/util/black-friday"
 import { enqueueCartMutation } from "@lib/util/cart-queue"
 import PageLoading from "@modules/common/components/page-loading"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
-import SaleDelivery from "@modules/products/components/sale-delivery"
 import { isEqual } from "lodash"
 import { useParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -303,23 +301,6 @@ export default function ProductActions({
               )}
             </p>
           )}
-
-        {/* When a Black Friday flower arrives, before it is bought. The card
-            message used to be here; it is asked for once, at checkout. */}
-        <SaleDelivery
-          sale={
-            selectedVariant
-              ? isSaleVariant(selectedVariant)
-              : !!product.variants?.some(isSaleVariant)
-          }
-        >
-          <p
-            className="my-1 rounded-2xl bg-blush-50 px-4 py-3 text-base font-semibold text-blush-700"
-            data-testid="sale-delivery"
-          >
-            {t("bf.delivery")}
-          </p>
-        </SaleDelivery>
 
         {addError && (
           <p
