@@ -33,14 +33,12 @@ export type TypeCategory = {
 export const TYPE_CATEGORIES: TypeCategory[] = [
   {
     // The offers category. Hot Deal until 31 Oct 2026, Offers until 13 Nov,
-    // Black Friday since (the shop's instruction); the handle keeps its old
-    // name so links to /categories/hot-deals still work. A separate, empty
-    // black-friday category made on 11 Nov was deleted the same day, so
-    // there is one place a discounted flower goes.
-    name: "Black Friday",
+    // Black Friday until 29 Nov, Offers again since (the shop's instruction);
+    // the handle keeps its old name so links to /categories/hot-deals still
+    // work. There is one place a discounted flower goes.
+    name: "Offers",
     handle: "hot-deals",
-    description:
-      "Black Friday prices, now. Order today and choose a delivery day after Black Friday.",
+    description: "Every flower on offer, at its reduced price.",
     // Deliberately rule-free: what is on offer is a decision the shop makes
     // week to week, so it is curated in the admin, not derived from a price.
     match: () => false,

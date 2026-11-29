@@ -103,8 +103,8 @@ export const fetchProducts = () =>
   )
 
 /**
- * The offers category — shown on the website as Black Friday since 13 Nov
- * 2026 (Offers before; the handle never changed). It is not something the
+ * The offers category, shown on the website as Offers (Black Friday from 13
+ * to 29 Nov 2026; the handle never changed). It is not something the
  * florist ticks: a flower is in it exactly while it is on offer, so the offer
  * switch is a plain yes/no and this follows it (the shop's request).
  */

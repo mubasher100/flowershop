@@ -21,7 +21,7 @@
  * as a price list ("Download all flowers", edit, import):
  * - Stock is "can sell", as everywhere else in this app. What unsent orders
  *   hold is added on top, so the website shows the number typed.
- * - Categories that have no column in the sheet (the occasions, Black Friday)
+ * - Categories that have no column in the sheet (the occasions, Offers)
  *   are kept on an existing flower rather than wiped, and blank cells for
  *   description, photo and Show on website? leave an existing flower as it is.
  *
@@ -796,7 +796,7 @@ const FIELDS: Column[] = [
   { header: "Photo", key: "photo", width: 26, note: "Leave it empty: the photo with the flower's name is taken from the Google Drive folder.\nIf the photo has another name, type that name here. You can also paste a picture." },
   { header: "Name", key: "name", width: 30, required: true, note: "The name customers see, e.g. Fifty Red Roses.\nTwo rows with the same name become two sizes of one flower." },
   { header: "Price (QAR)", key: "price", width: 13, required: true, number: true, note: "The normal price. Just the number, ending in 9: 279, not 280 or 279 QAR." },
-  { header: "On offer?", key: "onOffer", width: 11, list: "yesno", note: "Yes = on offer: the normal price shows crossed out and the flower appears under Black Friday." },
+  { header: "On offer?", key: "onOffer", width: 11, list: "yesno", note: "Yes = on offer: the normal price shows crossed out and the flower appears under Offers." },
   { header: "Offer price (QAR)", key: "offerPrice", width: 14, number: true, note: "Only when On offer is Yes: what the customer pays. Lower than the price." },
   { header: "Description", key: "description", width: 46, note: "Two or three sentences: what is in it and who it suits." },
 ]
@@ -1067,7 +1067,7 @@ export async function buildWorkbook(categoryNames: string[], rows?: ExportRow[])
     ["p", "2.  Photos: put them all in one Google Drive folder and name each photo exactly like its flower (Fifty Red Roses.jpg). In Drive choose Share, General access: Anyone with the link, then Copy link, and paste it in the yellow cell at the top."],
     ["p", "3.  Type the name and the price (a number ending in 9, like 279), and a short description."],
     ["p", `4.  Tick the categories it belongs in: click the cell under each one and choose ${TICK} (typing x works too). Tick as many as fit — at least one. A ticked cell turns green; a name with nothing ticked turns pink.`],
-    ["p", "5.  On offer? Choose Yes and type the offer price. The website shows the normal price crossed out and puts the flower under Black Friday."],
+    ["p", "5.  On offer? Choose Yes and type the offer price. The website shows the normal price crossed out and puts the flower under Offers."],
     ["p", "Save it, then import it from the shop app: More → Spreadsheet → Import a sheet. Columns with * are required; the rest can stay empty."],
     ["h2", "Good to know"],
     ["p", "•  Capitals, spaces, dashes and .jpg / .png in photo names do not matter. Leave the Photo cell empty; if a photo has another name, type that name in it."],
